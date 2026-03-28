@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-Bucks ULTRA Tool</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background: radial-gradient(circle at top,#0ea5e9,#020617);
+    color:white;
+    text-align:center;
+}
+
+/* Header */
+h1 {
+    font-size:42px;
+    margin:20px;
+    text-shadow:0 0 20px cyan;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding:20px;
+    margin:20px auto;
+    width:320px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,255,255,0.4);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* Inputs */
+input, select {
+    padding:10px;
+    margin:10px;
+    width:80%;
+    border-radius:10px;
+    border:none;
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(45deg,#22c55e,#4ade80);
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:10px;
+    font-size:16px;
+    transition:0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow:0 0 15px #22c55e;
+}
+
+/* Shop */
+.shop {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.item {
+    background:#111827;
+    margin:10px;
+    padding:15px;
+    border-radius:15px;
+    width:140px;
+    box-shadow:0 0 10px rgba(0,255,255,0.3);
+    transition:0.2s;
+}
+
+.item:hover {
+    transform:scale(1.1);
+}
+
+.price {
+    color:#22c55e;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎮 V-Bucks ULTRA Tool</h1>
+
+<!-- Rechner -->
+<div class="card">
+<h2>💰 Euro → V-Bucks</h2>
+<input type="number" id="euro" placeholder="€ eingeben">
+<button onclick="calcVBucks()">Berechnen</button>
+<p id="vbucksResult"></p>
+<p id="combo"></p>
+</div>
+
+<div class="card">
+<h2>💸 V-Bucks → Euro</h2>
+<input type="number" id="vbucks" placeholder="V-Bucks">
+<button onclick="calcEuro()">Berechnen</button>
+<p id="euroResult"></p>
+<p id="save"></p>
+</div>
+
+<!-- Shop -->
+<h2>🛒 Item Shop</h2>
+<div class="shop">
+
+<div class="item">
+<p>🔥 Skin A</p>
+<p class="price">800</p>
+<button onclick="buy(800)">Berechnen</button>
+</div>
+
+<div class="item">
+<p>⚡ Skin B</p>
+<p class="price">1200</p>
+<button onclick="buy(1200)">Berechnen</button>
+</div>
+
+<div class="item">
+<p>👑 Skin C</p>
+<p class="price">2000</p>
+<button onclick="buy(2000)">Berechnen</button>
+</div>
+
+</div>
+
+<script>
+const packs = [
+ {price:89.99,vbucks:12500,name:"Mega Pack"},
+ {price:36.99,vbucks:4500,name:"Groß"},
+ {price:22.99,vbucks:2400,name:"Mittel"},
+ {price:8.99,vbucks:800,name:"Klein"}
+];
+
+function calcVBucks(){
+ let euro = parseFloat(document.getElementById("euro").value);
+ let remaining = euro;
+ let total = 0;
+ let combo = "";
+
+ for(let p of packs){
+   let count = Math.floor(remaining / p.price);
+   if(count>0) combo += count+"x "+p.name+" ";
+   total += count*p.vbucks;
+   remaining -= count*p.price;
+ }
+
+ document.getElementById("vbucksResult").innerText =
+ "≈ "+total+" V-Bucks";
+ document.getElementById("combo").innerText =
+ "Beste Kombi: "+combo;
+}
+
+function calcEuro(){
+ let target = parseInt(document.getElementById("vbucks").value);
+ let total = 0;
+ let remaining = target;
+
+ for(let p of packs){
+   let count = Math.floor(remaining / p.vbucks);
+   total += count*p.price;
+   remaining -= count*p.vbucks;
+ }
+
+ if(remaining>0) total += 8.99;
+
+ document.getElementById("euroResult").innerText =
+ "≈ "+total.toFixed(2)+" €";
+
+ let fake = target/1000*10;
+ let save = fake - total;
+
+ document.getElementById("save").innerText =
+ "💸 Du sparst ~"+save.toFixed(2)+"€";
+}
+
+function buy(price){
+ document.getElementById("vbucks").value = price;
+ calcEuro();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
